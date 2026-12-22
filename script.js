@@ -2,6 +2,15 @@ const particles = [];
 //setup function
 function setup() {
   createCanvas(window.innerWidth, window.innerHeight);
+  addParticles();
+  //show a still picture to people who asked for less motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    noLoop();
+  }
+}
+
+function addParticles() {
+  particles.length = 0;
   //create more particles based on window size
   const particlesLength = Math.floor(window.innerWidth / 14);
   //loop through
@@ -10,13 +19,19 @@ function setup() {
   }
 }
 
+//fill the screen again when it is resized or turned
+function windowResized() {
+  resizeCanvas(window.innerWidth, window.innerHeight);
+  addParticles();
+}
+
 //draw function
 function draw() {
   background(0, 0, 0);
   particles.forEach((p, index) => {
     p.update();
     p.draw();
-    p.checkParticles(particles.slice(index));
+    p.checkParticles(particles.slice(index + 1));
   });
 }
 
@@ -48,7 +63,7 @@ class Particle {
       this.velocity.x *= -1;
     }
 
-    if (this.position.y < 0 || this.position.y > width) {
+    if (this.position.y < 0 || this.position.y > height) {
       this.velocity.y *= -1;
     }
   }
@@ -63,7 +78,7 @@ class Particle {
       );
 
       if (d < 130) {
-        stroke("rgba(255, 255, 255, 0.2");
+        stroke("rgba(255, 255, 255, 0.2)");
         line(
           this.position.x,
           this.position.y,
