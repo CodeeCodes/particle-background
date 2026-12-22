@@ -1,42 +1,37 @@
-@charset 'utf-8';
-
-html,
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  font-family: "Source Code Pro", monospace;
-  height: 100vh;
-  box-sizing: border-box;
-  background: fixed;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Source Code Pro", ui-monospace, Menlo, monospace;
 }
-body {
-  background-color: #000000;
+canvas {
+  display: block;
 }
-/* Enforces border-box for whole site */
-*,
-*:before,
-*:after {
-  box-sizing: inherit;
-}
-
-img {
-  border-radius: 50%;
-  width: 40%;
+main {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+img {
+  width: min(60vw, 46vh);
+  border-radius: 50%;
 }
 h1 {
+  margin: 24px 0 4px;
   color: rgb(23, 140, 250);
-  width: 100%;
-  position: fixed;
-  top: 80%;
-  left: 79%;
-  transform: translate(-50%, -50%);
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.1;
 }
-@media only screen and (max-width: 600px) {
-  h1 {
-    top: 67%;
-    left: 63%;
-  }
+p {
+  margin: 0;
+  font-size: clamp(17px, 2.5vw, 22px);
 }
